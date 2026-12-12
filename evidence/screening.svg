@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 569" width="920" height="569" font-family="Arial,sans-serif" fill="#18354c">
+<title>Screening work and retrieval quality</title>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="24" y="34" font-size="23" fill="#18354c" font-weight="700">Screening work and retrieval quality</text>
+<text x="24" y="60" font-size="15" fill="#18354c" font-weight="400">Less work is better on the left. Higher recall is better on the right.</text>
+<text x="170" y="95" font-size="16" fill="#007568" font-weight="700">Certified · rows scored exactly</text>
+<text x="24" y="130" font-size="16" fill="#18354c" font-weight="400">base</text>
+<rect x="170" y="115" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="115" width="31.36" height="18" rx="2" fill="#007568"/>
+<text x="415" y="130" font-size="15" fill="#007568" font-weight="700">13.345%</text>
+<text x="24" y="176" font-size="16" fill="#18354c" font-weight="400">more-docs</text>
+<rect x="170" y="161" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="161" width="16.18" height="18" rx="2" fill="#007568"/>
+<text x="415" y="176" font-size="15" fill="#007568" font-weight="700">6.886%</text>
+<text x="24" y="222" font-size="16" fill="#18354c" font-weight="400">wider</text>
+<rect x="170" y="207" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="207" width="33.07" height="18" rx="2" fill="#007568"/>
+<text x="415" y="222" font-size="15" fill="#007568" font-weight="700">14.072%</text>
+<text x="24" y="268" font-size="16" fill="#18354c" font-weight="400">larger-k</text>
+<rect x="170" y="253" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="253" width="36.22" height="18" rx="2" fill="#007568"/>
+<text x="415" y="268" font-size="15" fill="#007568" font-weight="700">15.414%</text>
+<text x="24" y="314" font-size="16" fill="#18354c" font-weight="400">single</text>
+<rect x="170" y="299" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="299" width="31.36" height="18" rx="2" fill="#007568"/>
+<text x="415" y="314" font-size="15" fill="#007568" font-weight="700">13.345%</text>
+<text x="24" y="360" font-size="16" fill="#18354c" font-weight="400">two-threads</text>
+<rect x="170" y="345" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="345" width="31.36" height="18" rx="2" fill="#007568"/>
+<text x="415" y="360" font-size="15" fill="#007568" font-weight="700">13.345%</text>
+<text x="24" y="406" font-size="16" fill="#18354c" font-weight="400">mixed</text>
+<rect x="170" y="391" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="391" width="30.64" height="18" rx="2" fill="#007568"/>
+<text x="415" y="406" font-size="15" fill="#007568" font-weight="700">13.037%</text>
+<text x="24" y="452" font-size="16" fill="#18354c" font-weight="400">coarse</text>
+<rect x="170" y="437" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="437" width="37.71" height="18" rx="2" fill="#007568"/>
+<text x="415" y="452" font-size="15" fill="#007568" font-weight="700">16.048%</text>
+<text x="24" y="498" font-size="16" fill="#18354c" font-weight="400">saturated</text>
+<rect x="170" y="483" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="483" width="234.93" height="18" rx="2" fill="#007568"/>
+<text x="415" y="498" font-size="15" fill="#007568" font-weight="700">99.971%</text>
+<text x="530" y="95" font-size="16" fill="#18354c" font-weight="700">Shortlist · canonical recall@k</text>
+<rect x="530" y="115" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="115" width="229.12" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="130" font-size="15" fill="#18354c" font-weight="700">97.500%</text>
+<rect x="530" y="161" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="161" width="226.19" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="176" font-size="15" fill="#18354c" font-weight="700">96.250%</text>
+<rect x="530" y="207" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="207" width="217.38" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="222" font-size="15" fill="#18354c" font-weight="700">92.500%</text>
+<rect x="530" y="253" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="253" width="234.54" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="268" font-size="15" fill="#18354c" font-weight="700">99.805%</text>
+<rect x="530" y="299" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="299" width="229.12" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="314" font-size="15" fill="#18354c" font-weight="700">97.500%</text>
+<rect x="530" y="345" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="345" width="229.12" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="360" font-size="15" fill="#18354c" font-weight="700">97.500%</text>
+<rect x="530" y="391" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="391" width="235.00" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="406" font-size="15" fill="#18354c" font-weight="700">100.000%</text>
+<rect x="530" y="437" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="437" width="188.00" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="452" font-size="15" fill="#18354c" font-weight="700">80.000%</text>
+<rect x="530" y="483" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="483" width="152.75" height="18" rx="2" fill="#18354c"/>
+<text x="775" y="498" font-size="15" fill="#18354c" font-weight="700">65.000%</text>
+<text x="24" y="552" font-size="14" fill="#18354c" font-weight="400">Shared scale  0 – 100 %     /     Source  evidence/raw</text>
+</svg>

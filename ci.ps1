@@ -9,6 +9,7 @@ try {
     & $Python -m retrieval verify
     Write-Output "windows-cpu / replay"
     & $Python -m retrieval.report evidence/raw --audit --check evidence/RESULTS.md
+    & $Python -m retrieval.charts --check
     Write-Output "windows-cpu / provenance"
     $revision = (Get-Content -Raw evidence/raw/plan.json | ConvertFrom-Json).revision
     git merge-base --is-ancestor $revision HEAD

@@ -1,0 +1,29 @@
+name: CPU verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows-cpu:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      ATEN_CPU_CAPABILITY: avx2
+      MKL_ENABLE_INSTRUCTIONS: AVX2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version-file: .python-version
+      - name: Install locked CPU wheels
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.lock
+          .\.venv\Scripts\python.exe -m pip check
+      - name: Verify, replay and check provenance
+        shell: pwsh
+        run: ./ci.ps1

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 569" width="920" height="569" font-family="Arial,sans-serif" fill="#18354c">
+<title>Blocked exact search had lower median latency in every case</title>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="24" y="34" font-size="23" fill="#18354c" font-weight="700">Blocked exact search had lower median latency in every case</text>
+<text x="24" y="60" font-size="15" fill="#18354c" font-weight="400">Milliseconds per batch across all timed passes. Compare within each row.</text>
+<text x="170" y="95" font-size="16" fill="#18354c" font-weight="700">Exact</text>
+<text x="24" y="130" font-size="16" fill="#18354c" font-weight="400">base</text>
+<rect x="170" y="115" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="115" width="54.25" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="130" font-size="15" fill="#18354c" font-weight="700">1.847</text>
+<text x="24" y="176" font-size="16" fill="#18354c" font-weight="400">more-docs</text>
+<rect x="170" y="161" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="161" width="110.21" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="176" font-size="15" fill="#18354c" font-weight="700">3.752</text>
+<text x="24" y="222" font-size="16" fill="#18354c" font-weight="400">wider</text>
+<rect x="170" y="207" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="207" width="60.51" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="222" font-size="15" fill="#18354c" font-weight="700">2.060</text>
+<text x="24" y="268" font-size="16" fill="#18354c" font-weight="400">larger-k</text>
+<rect x="170" y="253" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="253" width="61.27" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="268" font-size="15" fill="#18354c" font-weight="700">2.086</text>
+<text x="24" y="314" font-size="16" fill="#18354c" font-weight="400">single</text>
+<rect x="170" y="299" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="299" width="21.53" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="314" font-size="15" fill="#18354c" font-weight="700">0.733</text>
+<text x="24" y="360" font-size="16" fill="#18354c" font-weight="400">two-threads</text>
+<rect x="170" y="345" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="345" width="82.90" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="360" font-size="15" fill="#18354c" font-weight="700">2.822</text>
+<text x="24" y="406" font-size="16" fill="#18354c" font-weight="400">mixed</text>
+<rect x="170" y="391" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="391" width="54.08" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="406" font-size="15" fill="#18354c" font-weight="700">1.841</text>
+<text x="24" y="452" font-size="16" fill="#18354c" font-weight="400">coarse</text>
+<rect x="170" y="437" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="437" width="56.95" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="452" font-size="15" fill="#18354c" font-weight="700">1.939</text>
+<text x="24" y="498" font-size="16" fill="#18354c" font-weight="400">saturated</text>
+<rect x="170" y="483" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="170" y="483" width="53.69" height="18" rx="2" fill="#18354c"/>
+<text x="415" y="498" font-size="15" fill="#18354c" font-weight="700">1.828</text>
+<text x="530" y="95" font-size="16" fill="#b3441a" font-weight="700">Certified</text>
+<rect x="530" y="115" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="115" width="103.86" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="130" font-size="15" fill="#b3441a" font-weight="700">3.536</text>
+<rect x="530" y="161" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="161" width="200.28" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="176" font-size="15" fill="#b3441a" font-weight="700">6.818</text>
+<rect x="530" y="207" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="207" width="114.97" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="222" font-size="15" fill="#b3441a" font-weight="700">3.914</text>
+<rect x="530" y="253" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="253" width="116.31" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="268" font-size="15" fill="#b3441a" font-weight="700">3.960</text>
+<rect x="530" y="299" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="299" width="34.58" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="314" font-size="15" fill="#b3441a" font-weight="700">1.177</text>
+<rect x="530" y="345" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="345" width="172.32" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="360" font-size="15" fill="#b3441a" font-weight="700">5.866</text>
+<rect x="530" y="391" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="391" width="99.18" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="406" font-size="15" fill="#b3441a" font-weight="700">3.376</text>
+<rect x="530" y="437" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="437" width="113.22" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="452" font-size="15" fill="#b3441a" font-weight="700">3.854</text>
+<rect x="530" y="483" width="235.00" height="18" rx="2" fill="#e1e9ef"/>
+<rect x="530" y="483" width="145.30" height="18" rx="2" fill="#b3441a"/>
+<text x="775" y="498" font-size="15" fill="#b3441a" font-weight="700">4.946</text>
+<text x="24" y="552" font-size="14" fill="#18354c" font-weight="400">Shared scale  0 – 8 ms     /     Source  evidence/raw</text>
+</svg>

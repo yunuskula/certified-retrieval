@@ -1,8 +1,26 @@
 # Certified Retrieval
 
+[![CPU verification](https://github.com/yunuskula/certified-retrieval/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yunuskula/certified-retrieval/actions/workflows/ci.yml)
+
 A CPU experiment in how much exact embedding scoring a quantized screen can safely avoid. A frozen PyTorch encoder produces dense vectors. The index keeps their canonical int16 representation alongside int8 codes and a residual per row. Search reranks every candidate whose upper bound could enter the exact top-k.
 
 **The screen saved dot products but lost time.** On the [base fixture](evidence/raw/rep0-t1.jsonl), certified search scored **13.345%** of rows exactly. Median batch latency was **3.536 ms** against **1.847 ms** for blocked exact search. The latter had lower median latency in every tested configuration. [All timing records and aggregation](evidence/RESULTS.md#matched-inference) · [Raw workers](evidence/raw/)
+
+![Median batch latency for exact and certified search across nine configurations](evidence/latency.svg)
+
+## How the certificate works
+
+1. Normalize each finite embedding and round to signed int16 with ties to even and saturation. Rank by descending integer dot product, then ascending document ID.
+2. Store the original row $x$ and its int8 approximation $s c$, using one power-of-two scale. Compute $R=\sum_i |x_i-s c_i|$ **after** clipping the codes.
+3. Scan blocks in reverse ID order. By the triangle inequality, $q\cdot x \le s(q\cdot c)+\max_i |q_i|R$. Once the exact heap is full, discard a row only if its upper bound is below the kth score. Equality stays eligible because a smaller ID wins. Overlapping intervals can force a full scan.
+
+For example, at scale 256, scalar rows 0, 1 and 2 all round to code zero. For query 1 a two-row shortlist keeps IDs 0 and 1, losing the true winner. The [demo](retrieval/__main__.py) shows how certification recovers ID 2.
+
+**The guarantee covers canonical int16 scores and ordered IDs.** Encoding can change the float64 neighbors. The CPU binary64 kernel evaluates integer products exactly within the [proved arithmetic bounds](DESIGN.md#arithmetic-limits). D is capped at 4096, the absolute product sum at 2⁴², and all interval endpoints fit int64.
+
+## Verification and measured behavior
+
+The [Python integer oracle](retrieval/reference.py) checks tiny exhaustive and seeded cases. Three [deliberate defects](tests/test_engine.py) each select a known wrong winner through signed overflow, an underestimated residual or premature tie pruning. The benchmark independently scores every row with direct int64 products and sorts by score and ID. The timed query count includes repeated passes.
 
 |Question|Observed result|Evidence|
 |---|---|---|
@@ -11,14 +29,20 @@ A CPU experiment in how much exact embedding scoring a quantized screen can safe
 |When does pruning collapse?|At scale 1, clipping forced full rescoring on 15 of 16 queries.|[Saturation trial](evidence/raw/rep2-t1.jsonl)|
 |Does a certificate settle float or topic quality?|On the larger corpus, canonical recall against float64 was 98.75%. With weak topic separation, canonical topic precision was 21.25%.|[Float targets and labels](evidence/raw/rep0-t1.jsonl) · [Quality](evidence/RESULTS.md#floating-point-targets-and-held-out-relevance)|
 
-The reference machine was a Windows laptop-class Intel Core i5-13500HX CPU using [PyTorch CPU and Intel MKL](evidence/raw/rep0-t1.jsonl). These are small, warm synthetic workloads. [Numerical proof, failure cases, memory and protocol](DESIGN.md) explain what transfers to other inputs.
+![Fraction scored exactly by certified search and canonical recall of the fixed shortlist](evidence/screening.svg)
+
+Both charts use the [same raw trials](evidence/raw/) as the [tables](evidence/RESULTS.md). The [plan](evidence/raw/plan.json) changes one factor at a time from 4,096 rows, 64 dimensions, k = 5, batch size 4 and one CPU thread. The coarse scan still touches every coordinate. Interval checks and per-query gathers add work even when most exact dots disappear.
+
+### Limits
+
+The reference machine was a Windows laptop-class Intel Core i5-13500HX CPU using [PyTorch CPU and Intel MKL](evidence/raw/rep0-t1.jsonl). These are small, warm synthetic workloads. Topic precision reflects generated labels. The intentionally correlated near ties and shifted queries cannot establish production relevance. [Numerical proof, failure cases, memory and protocol](DESIGN.md) explain what transfers to other inputs.
 
 ## Reproduce locally
 
 Use Windows x64, PowerShell 7.7.0, Git 2.56.0.windows.4, CPython 3.13.5 and [uv 0.13.9](https://github.com/astral-sh/uv). The recorded Python build came from Anaconda. The [hash lock](requirements.lock) covers direct and transitive runtime packages. Run these commands from the repository's parent with Python available on PATH. A full local clone retains the measured commit.
 
 ```powershell
-git clone --no-local ./certified-retrieval ./certified-check
+git clone https://github.com/yunuskula/certified-retrieval.git ./certified-check
 Set-Location ./certified-check
 uv venv --python 3.13.5 .venv
 $py = ".\.venv\Scripts\python.exe"
@@ -29,13 +53,14 @@ uv pip sync --python $py --require-hashes --only-binary :all: --index https://do
 
 The first sync needs public wheel access or a populated cache. Verification runs offline, including a small matched smoke trial, exhaustive and randomized checks, targeted mutations and table regeneration. The demo prints the winning ID, score and exact count for a case where coarse ties hide the winner.
 
-For the compact local CI profile on a clean `main` checkout, run `./ci.ps1`. The expected checks are **windows-cpu / verify**, **windows-cpu / replay** and **windows-cpu / provenance**. They require a locked environment, numerical replay with byte-identical tables, an unchanged measured implementation and a clean Git integrity check. No hosted runner is configured.
+Run `./ci.ps1` for the same compact checks as the [Windows CPU job](.github/workflows/ci.yml). It verifies the environment, tests, numerical replay, byte-identical tables and charts, unchanged measured implementation and Git integrity. The hosted job requests AVX2 to match the recorded kernel family. Fixture digests can be sensitive to backend differences.
 
 ### Inspect or regenerate evidence
 
 ```powershell
 # Rebuild the published table and replay correctness without collecting new timings.
 & $py -m retrieval.report evidence/raw --audit --check evidence/RESULTS.md
+& $py -m retrieval.charts  # Regenerate both tracked SVGs from evidence/raw
 
 # Full suite, from a clean revision. Choose a fresh destination on each invocation.
 & $py -m retrieval benchmark runs/raw
