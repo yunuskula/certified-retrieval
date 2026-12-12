@@ -9,6 +9,7 @@ jobs:
     env:
       ATEN_CPU_CAPABILITY: avx2
       MKL_ENABLE_INSTRUCTIONS: AVX2
+      RETRIEVAL_PORTABLE: "1"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:

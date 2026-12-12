@@ -100,7 +100,7 @@ def load(folder):
     return records, plan
 
 
-def replay(r):
+def replay(r, portable=False):
     import torch as t
     from .data import digest, generate
     from .engine import Index, encode
@@ -111,7 +111,9 @@ def replay(r):
     t.use_deterministic_algorithms(True)
     f = generate(p["n"], p["d"], p["separation"], r["seed"])
     x, q = encode(f.docs), encode(f.queries)
-    require(f.fixture == r["float_sha256"] and digest(x, q) == r["canonical_sha256"]
+    if not portable:
+        require(f.fixture == r["float_sha256"], "binary64 fixture drift")
+    require(digest(x, q) == r["canonical_sha256"]
             and f.targets.tolist() == r["targets"]
             and (t.arange(len(x)) % r["label_modulus"]).equal(f.labels), "fixture drift")
     idx = Index(x, p["scale"], p["block"])
@@ -128,8 +130,12 @@ def replay(r):
     scores = [f.queries @ f.docs.T, f.queries.float() @ f.docs.float().T]
     for key, values in zip(("float64", "float32"), scores):
         order = values.argsort(descending=True, stable=True)[:, :k]
-        require(order.tolist() == r[key], "float target drift")
-    require((scores[0]-scores[1]).abs().amax(1).tolist() == r["max_abs_error"], "score drift")
+        if portable and key == "float32":
+            print(r["case"], "float32 order matches", matches(order.tolist(), r[key]), "/", len(q))
+        else:
+            require(order.tolist() == r[key], "float target drift")
+    if not portable:
+        require((scores[0]-scores[1]).abs().amax(1).tolist() == r["max_abs_error"], "score drift")
 
 
 def render(records, plan):
@@ -204,11 +210,12 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--check", type=Path)
     parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--portable", action="store_true")
     args = parser.parse_args()
     records, plan = load(args.folder)
     if args.audit:
         for rows in records.values():
-            replay(rows[0])
+            replay(rows[0], args.portable)
     table = render(records, plan)
     if args.check:
         require(args.check.read_bytes() == table.encode(), "stale table")

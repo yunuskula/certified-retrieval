@@ -53,7 +53,9 @@ uv pip sync --python $py --require-hashes --only-binary :all: --index https://do
 
 The first sync needs public wheel access or a populated cache. Verification runs offline, including a small matched smoke trial, exhaustive and randomized checks, targeted mutations and table regeneration. The demo prints the winning ID, score and exact count for a case where coarse ties hide the winner.
 
-Run `./ci.ps1` for the same compact checks as the [Windows CPU job](.github/workflows/ci.yml). It verifies the environment, tests, numerical replay, byte-identical tables and charts, unchanged measured implementation and Git integrity. The hosted job requests AVX2 to match the recorded kernel family. Fixture digests can be sensitive to backend differences.
+Run `./ci.ps1` for strict replay on the measurement host. It verifies the environment, tests, numerical replay, byte-identical tables and charts, unchanged measured implementation and Git integrity.
+
+The [first hosted run](https://github.com/yunuskula/certified-retrieval/actions/runs/49042513826) produced a different binary64 fixture digest despite requesting AVX2. The [Windows job](.github/workflows/ci.yml) sets `RETRIEVAL_PORTABLE=1`. It checks a small fixture rounded at 10⁻⁸ and exact canonical hashes for every configuration, recomputes every integer ranking and certificate, and requires float64 target order parity while reporting float32 order agreement. It leaves bitwise float fixture and per-query float error reproduction to strict local replay. The benchmark itself always requires the original preflight hash.
 
 ### Inspect or regenerate evidence
 

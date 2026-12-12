@@ -1,4 +1,5 @@
 import itertools
+import os
 import json
 import random
 import unittest
@@ -106,7 +107,14 @@ class Correctness(unittest.TestCase):
     def test_provenance(self):
         f = generate(32, 16, 3)
         self.assertEqual(f.checkpoint, "c1f11ed40294b57154741e7ef9870ce115cce1e469b3873ab6a7516919d600b8")
-        self.assertEqual(f.fixture, "0c4e94d45c42ae5e18ca3469c1b20f1d18e9b416423677d83b7b74322d26d48a")
+        if os.getenv("RETRIEVAL_PORTABLE") == "1":
+            from retrieval.data import digest
+            self.assertEqual(digest(e.encode(f.docs), e.encode(f.queries)),
+                             "9d6ade3925f73ff95e1019dea99023729b6f3a67da2b595fcfbee86baca2ac14")
+            self.assertEqual(digest((f.docs*1e8).round().long(), (f.queries*1e8).round().long()),
+                             "51d975f23bb3195ad71c3df8f844705ca4af07c85dec04154875b0c9bf8d4fed")
+        else:
+            self.assertEqual(f.fixture, "0c4e94d45c42ae5e18ca3469c1b20f1d18e9b416423677d83b7b74322d26d48a")
 
     def test_work_and_unsafe_screen(self):
         x, q = t.tensor([[0], [1], [2]], dtype=S), t.tensor([[1]], dtype=S)
