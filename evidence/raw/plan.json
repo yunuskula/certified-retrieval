@@ -1,0 +1,124 @@
+{
+  "jobs": [
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "seed": 28119,
+  "cases": {
+    "base": {
+      "n": 4096,
+      "d": 64,
+      "k": 5,
+      "batch": 4,
+      "threads": 1,
+      "separation": 3,
+      "scale": 256,
+      "block": 512
+    },
+    "more-docs": {
+      "n": 8192,
+      "d": 64,
+      "k": 5,
+      "batch": 4,
+      "threads": 1,
+      "separation": 3,
+      "scale": 256,
+      "block": 512
+    },
+    "wider": {
+      "n": 4096,
+      "d": 128,
+      "k": 5,
+      "batch": 4,
+      "threads": 1,
+      "separation": 3,
+      "scale": 256,
+      "block": 512
+    },
+    "larger-k": {
+      "n": 4096,
+      "d": 64,
+      "k": 32,
+      "batch": 4,
+      "threads": 1,
+      "separation": 3,
+      "scale": 256,
+      "block": 512
+    },
+    "single": {
+      "n": 4096,
+      "d": 64,
+      "k": 5,
+      "batch": 1,
+      "threads": 1,
+      "separation": 3,
+      "scale": 256,
+      "block": 512
+    },
+    "two-threads": {
+      "n": 4096,
+      "d": 64,
+      "k": 5,
+      "batch": 4,
+      "threads": 2,
+      "separation": 3,
+      "scale": 256,
+      "block": 512
+    },
+    "mixed": {
+      "n": 4096,
+      "d": 64,
+      "k": 5,
+      "batch": 4,
+      "threads": 1,
+      "separation": 0.25,
+      "scale": 256,
+      "block": 512
+    },
+    "coarse": {
+      "n": 4096,
+      "d": 64,
+      "k": 5,
+      "batch": 4,
+      "threads": 1,
+      "separation": 3,
+      "scale": 1024,
+      "block": 512
+    },
+    "saturated": {
+      "n": 4096,
+      "d": 64,
+      "k": 5,
+      "batch": 4,
+      "threads": 1,
+      "separation": 3,
+      "scale": 1,
+      "block": 512
+    }
+  },
+  "passes": 3,
+  "warmups": 2,
+  "revision": "4d9c11fa477559530c1365417df81f097fef4bee"
+}
